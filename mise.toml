@@ -1,0 +1,46 @@
+[min_version]
+# Oldest mise that reads this lockfile's v1 format and resolves its
+# artifacts.
+# https://github.com/jdx/mise/releases/tag/v2026.8.11
+hard = "2026.8.11"
+soft = "2026.9.4"
+
+[tools]
+actionlint = "1.7.12"
+"github:eljpsm/passdown" = "v0.2.0"
+prek = "0.6.1"
+"pipx:skills-ref" = "0.1.1"
+shellcheck = "0.12.0"
+uv = "0.13.13"
+
+[tool_config]
+locked = true
+
+[settings]
+lockfile = true
+# Keep global mise tools out of this project's locked install.
+enable_tools = ["actionlint", "github:eljpsm/passdown", "prek", "pipx:skills-ref", "shellcheck", "uv"]
+
+# Tasks run with the pinned tools on PATH, so no `mise exec` prefix is needed.
+# `check` is what CI runs.
+[tasks.check]
+description = "Check the repository"
+depends = ["*:check"]
+
+[tasks."markdown:check"]
+description = "Check Markdown formatting"
+run = "passdown check ."
+
+[tasks."skills:check"]
+description = "Validate all skills"
+dir = "{{config_root}}"
+run = '''
+for skill_file in */SKILL.md; do
+  agentskills validate "$(dirname "$skill_file")"
+done
+'''
+
+[tasks."workflows:check"]
+description = "Check GitHub workflows"
+dir = "{{config_root}}"
+run = "actionlint"
