@@ -1,6 +1,6 @@
 ---
 name: write-pull-requests
-description: Write short, plain pull request titles and descriptions. Use when opening a pull request, or writing or updating a pull request's title or description.
+description: Write short, simple pull request titles and descriptions, shaped by the repository's pull request template. Use when opening a pull request, or writing or updating a pull request's title or description.
 license: MIT
 metadata:
   author: Elijah Passmore
@@ -8,8 +8,9 @@ metadata:
 
 # Write pull requests
 
-The diff shows the details. The title and description only say what changed and
-why.
+KISS: keep it simple, stupid. Less is more. Let the code say the complexities. A
+pull request's title and description are the overview and an entry point, not a
+place to dump everything.
 
 ## Find the template
 
@@ -36,26 +37,9 @@ repository's template, so look it up first:
 With several templates, use the top-level one, as that is the one GitHub fills
 in. With only a directory of templates, pick the one that fits the change.
 
-If there is a template, fill in its sections as briefly as the rules below and
-delete its comments. Otherwise use the sections below.
-
-## Title
-
-Short and plain. Say what changes, as in "Add a retry to the upload step".
-
-## Description
-
-- **What & why**: at most 2 sentences. The problem, then the change.
-- **Changes**: one bullet per user-visible change, grouped by file or area. At
-  most 6 bullets. No paragraphs, nested bullets or walkthroughs of the diff.
-- **Checks**: only what you ran or observed. Name the command or check and its
-  result.
-- **Not checked**: what still needs a live or manual test, and where. Omit the
-  section if nothing does.
-
-Use plain words, and name files and commands. Cut filler such as "improves",
-"robust", "ensures" and "various". No sign-offs, emoji or "Generated with"
-lines.
+If there is a template, fill it in, follow its guidance, and delete its
+comments. Otherwise write a plain title and a short description of what changed
+and why.
 
 ## Keep it current
 
