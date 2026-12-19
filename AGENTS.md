@@ -30,7 +30,7 @@ Follow the [specification](https://agentskills.io/specification).
   characters.
 - Order frontmatter fields as the specification lists them. Quote a string only
   when YAML needs it.
-- Set `license: GPL-3.0-or-later` and `metadata.author: Elijah Passmore`.
+- Set `license: MIT` and `metadata.author: Elijah Passmore`.
 - Keep `SKILL.md` short, well under 500 lines. Move detail into files one level
   below it, linked by relative path.
 - Keep a skill client-neutral. When one skill needs another, write "Use the

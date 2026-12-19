@@ -1,7 +1,7 @@
 ---
 name: write-pull-requests
 description: Write short, plain pull request titles and descriptions. Use when opening a pull request, or writing or updating a pull request's title or description.
-license: GPL-3.0-or-later
+license: MIT
 metadata:
   author: Elijah Passmore
 ---
