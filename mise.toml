@@ -20,27 +20,3 @@ locked = true
 lockfile = true
 # Keep global mise tools out of this project's locked install.
 enable_tools = ["actionlint", "github:eljpsm/passdown", "prek", "pipx:skills-ref", "shellcheck", "uv"]
-
-# Tasks run with the pinned tools on PATH, so no `mise exec` prefix is needed.
-# `check` is what CI runs.
-[tasks.check]
-description = "Check the repository"
-depends = ["*:check"]
-
-[tasks."markdown:check"]
-description = "Check Markdown formatting"
-run = "passdown check ."
-
-[tasks."skills:check"]
-description = "Validate all skills"
-dir = "{{config_root}}"
-run = '''
-for skill_file in */SKILL.md; do
-  agentskills validate "$(dirname "$skill_file")"
-done
-'''
-
-[tasks."workflows:check"]
-description = "Check GitHub workflows"
-dir = "{{config_root}}"
-run = "actionlint"

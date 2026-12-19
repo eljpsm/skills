@@ -26,11 +26,11 @@ language = "system"
 entry = "mise exec -- passdown check"
 types = ["markdown"]
 
-# Repository checks run on push.
+# The repository's checks run on push.
 [[repos.hooks]]
-id = "check"
-name = "mise run check"
+id = "test"
+name = "script/test"
 language = "system"
-entry = "mise run check"
+entry = "script/test"
 pass_filenames = false
 stages = ["pre-push"]
