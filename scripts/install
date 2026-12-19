@@ -3,8 +3,9 @@
 set -euo pipefail
 
 # Resolve the checkout from this script's location so installation works no
-# matter where the repository was cloned or which directory invokes it.
-repository_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+# matter where the repository was cloned or which directory invokes it. Resolve
+# symlinks so it compares equal to the readlink -f of an existing link.
+repository_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 agents_skills_dir="${HOME}/.agents/skills"
 claude_skills_dir="${HOME}/.claude/skills"
 
@@ -47,10 +48,12 @@ link_skills_into "$agents_skills_dir"
 # and add the repository's individual skill links alongside their own skills.
 if [[ ! -e "$claude_skills_dir" && ! -L "$claude_skills_dir" ]]; then
   mkdir -p -- "${HOME}/.claude"
-  ln -s -- ../.agents/skills "$claude_skills_dir"
+  # Absolute, as a relative link dangles when ~/.claude is itself a symlink.
+  ln -s -- "$agents_skills_dir" "$claude_skills_dir"
   echo "Linked Claude Code skills to $agents_skills_dir"
 elif [[ -L "$claude_skills_dir" ]] && \
-  [[ $(readlink -f -- "$claude_skills_dir" || true) == "$agents_skills_dir" ]]; then
+  [[ $(readlink -f -- "$claude_skills_dir" || true) == \
+    "$(readlink -f -- "$agents_skills_dir")" ]]; then
   :
 elif [[ -d "$claude_skills_dir" ]]; then
   link_skills_into "$claude_skills_dir"
