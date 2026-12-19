@@ -37,9 +37,9 @@ repository's template, so look it up first:
 With several templates, use the top-level one, as that is the one GitHub fills
 in. With only a directory of templates, pick the one that fits the change.
 
-If there is a template, fill it in, follow its guidance, and delete its
-comments. Otherwise write a plain title and a short description of what changed
-and why.
+**If there is a template, fill it in, follow its guidance, and delete its
+comments.** Otherwise write a *plain title and a short description* of what
+changed and why.
 
 ## Keep it current
 
