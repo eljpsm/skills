@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Locate the checkout independently of the caller's current directory.
+repository_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+
+# Refuse divergent updates, then rerun the idempotent installer so skills added
+# by the pulled commits become available to every supported client.
+git -C "$repository_root" pull --ff-only
+exec "$repository_root/scripts/install"
