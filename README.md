@@ -5,24 +5,28 @@ specification](https://agentskills.io/specification).
 
 ## Installation
 
-Clone the repository into its own directory, then run the installer:
+Clone the repository into its own directory, then run `script/setup`:
 
 ```bash
 git clone https://github.com/eljpsm/skills.git \
   ~/.agents/repositories/eljpsm-skills
-~/.agents/repositories/eljpsm-skills/scripts/install
+~/.agents/repositories/eljpsm-skills/script/setup
 ```
 
-The installer links each skill into `~/.agents/skills`, and makes them available
-to Claude Code through `~/.claude/skills`. These skills install alongside skills
-from other sources: the installer never replaces an existing skill with the same
-name. It is safe to run again.
+It links each skill into `~/.agents/skills`, and makes them available to Claude
+Code through `~/.claude/skills`. These skills install alongside skills from
+other sources: it never replaces an existing skill with the same name. It is
+safe to run again.
 
 Pull updates and link any new skills with:
 
 ```bash
-~/.agents/repositories/eljpsm-skills/scripts/update
+~/.agents/repositories/eljpsm-skills/script/update
 ```
+
+The scripts follow GitHub's [Scripts to Rule Them
+All](https://github.blog/engineering/scripts-to-rule-them-all/) layout. Pass
+`-h` to any of them for details.
 
 ## Supported clients
 

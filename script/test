@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Usage: script/test
+#
+# Check the skills, Markdown, scripts and workflows, with the tools mise.toml
+# pins. Changes nothing. CI and the pre-push hook run this.
+set -euo pipefail
+(($# == 0)) || { sed -n '2,/^[^#]/s/^# \{0,1\}//p' "$0"; exit 2; }
+cd "$(dirname "$0")/.."
+
+for skill in */SKILL.md; do
+  mise exec -- agentskills validate "${skill%/SKILL.md}"
+done
+mise exec -- passdown check .
+mise exec -- shellcheck script/*
+mise exec -- actionlint

@@ -32,5 +32,5 @@ jobs:
       - name: run all hooks
         run: mise exec -- prek run --all-files
 
-      - name: run checks
-        run: mise run check
+      - name: test
+        run: script/test

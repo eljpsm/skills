@@ -8,18 +8,20 @@ with a `SKILL.md` is one skill. [README.md](README.md) covers installation.
 
 ## Commands
 
+[Scripts](script/) follow GitHub's "Scripts to Rule Them All" layout and can be
+run from anywhere. Each script's header comment is its `-h` output, so keep it
+accurate.
+
 Tools are pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock`.
 Install them once with `mise install --locked`.
 
-- `mise run check` validates every skill and lints the workflows. CI runs it.
-- `mise exec -- agentskills validate ./skill-name` validates one skill.
+- To verify a change, use `script/test`. CI and the pre-push hook run it.
 - `mise exec -- passdown fix .` formats Markdown.
 - `mise exec -- prek install` installs the git hooks defined in
-  [prek.toml](prek.toml). `mise exec -- prek run --all-files` runs them on
-  demand.
+  [prek.toml](prek.toml).
 
-The installer and updater act on the real home directory. To test them, set
-`HOME` to a temporary directory.
+The other scripts act on the real home directory. To test them, set `HOME` to a
+temporary directory.
 
 ## Skills
 

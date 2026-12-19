@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Usage: script/update
+#
+# Pull this repo, fast-forward only, then run script/setup to link any new
+# skills.
+set -euo pipefail
+(($# == 0)) || { sed -n '2,/^[^#]/s/^# \{0,1\}//p' "$0"; exit 2; }
+cd "$(dirname "$0")/.."
+
+git pull --ff-only
+exec script/setup

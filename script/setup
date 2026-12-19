@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Usage: script/setup
+#
+# Link each skill into ~/.agents/skills, and make them available to Claude Code
+# through ~/.claude/skills. Never replaces a skill of the same name from
+# elsewhere. Safe to rerun.
+set -euo pipefail
+(($# == 0)) || { sed -n '2,/^[^#]/s/^# \{0,1\}//p' "$0"; exit 2; }
+cd "$(dirname "$0")/.."
+root=$(pwd -P) # resolved, to match the readlink -f of an earlier run's links
+shopt -s nullglob
+agents=~/.agents/skills
+claude=~/.claude/skills
+
+# Link each top-level directory with a SKILL.md into a skills directory. A
+# matching link is left as it is, and anything else with that name is skipped.
+link_skills() {
+  local dir=$1 skill name
+  mkdir -p "$dir"
+  for skill in "$root"/*/SKILL.md; do
+    skill=${skill%/SKILL.md} name=${skill##*/}
+    if [[ -L $dir/$name && $(readlink -f "$dir/$name") == "$skill" ]]; then
+      continue
+    elif [[ -e $dir/$name || -L $dir/$name ]]; then
+      echo "Skipping $dir/$name: a skill with that name already exists" >&2
+    else
+      ln -s "$skill" "$dir/$name"
+      echo "Linked $name into $dir"
+    fi
+  done
+}
+
+link_skills "$agents"
+
+# Claude Code shares ~/.agents/skills when it has no skills directory yet, and
+# otherwise gets its own links beside the skills already there.
+if [[ ! -e $claude && ! -L $claude ]]; then
+  mkdir -p ~/.claude
+  # Absolute, as a relative link dangles when ~/.claude is itself a symlink.
+  ln -s "$agents" "$claude"
+  echo "Linked Claude Code skills to $agents"
+elif [[ -L $claude && $(readlink -f "$claude") == "$(readlink -f "$agents")" ]]; then
+  :
+elif [[ -d $claude ]]; then
+  link_skills "$claude"
+else
+  echo "Skipping $claude: the path already exists" >&2
+fi
