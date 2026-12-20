@@ -26,6 +26,14 @@ Be sure the issue should exist at all:
 KISS: keep it simple, stupid. Less is more. Say what is needed or what broke,
 and leave the how to the pull request.
 
+## Keep private content out
+
+**Never put private content in an issue's title, body or comments.** That covers
+names of private repositories and organizations, links, file paths, code, logs
+and data. Issues are often public, and their edit history keeps earlier text
+after an edit. When the issue involves something private, describe it in generic
+terms, such as "a repository with no templates of its own".
+
 ## Find the template
 
 `gh issue create --body` or `--body-file` skips the repository's templates, so
