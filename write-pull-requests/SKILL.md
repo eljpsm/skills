@@ -12,14 +12,15 @@ KISS: keep it simple, stupid. Less is more. Let the code say the complexities. A
 pull request's title and description are the overview and an entry point, not a
 place to dump everything.
 
-## Keep private content out
+## Keep private content from elsewhere out
 
-**Never put private content in a pull request's title, description or
-comments.** That covers names of private repositories and organizations, links,
-file paths, code, logs and data. Pull requests are often public, and their edit
-history keeps earlier text after an edit. When a check involved something
-private, describe it in generic terms, such as "a repository with no templates
-of its own".
+**Keep private content from elsewhere out.** Anything from this repository is
+fine to mention. Don't bring in details from other private places: names of
+private repositories and organizations, links, file paths, code, logs or data.
+People who can see this pull request may not be able to see where those came
+from, and edit history keeps earlier text after an edit. When a check relied on
+something private elsewhere, describe it in generic terms, such as "a repository
+with no templates of its own".
 
 ## Find the template
 
