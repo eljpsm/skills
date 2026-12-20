@@ -80,6 +80,12 @@ repository already has.
 Show the exact repository, title, type and body. Create the issue only after the
 user says yes, then give them its link.
 
+## Keep it current
+
+When what's needed changes, edit the body to describe it as it is now, within
+the template's limits. Don't add to the old one. Progress, findings and
+discussion go in comments, not the body.
+
 ## Primary references
 
 - [GitHub Docs: About issue and pull request
