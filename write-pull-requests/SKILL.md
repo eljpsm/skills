@@ -53,10 +53,19 @@ changed and why.
 
 ## Keep it current
 
-When later pushes change what the pull request does, rewrite the description to
-match with `gh pr edit --body-file`. Start from the current body
-(`gh pr view --json body`), and keep what others added, such as "Fixes #42".
-Update the title too if it no longer fits.
+When later pushes change what the pull request does, rewrite the description
+from the template and the whole diff (`gh pr diff`), so it describes the pull
+request as it is now. Don't add to the old one.
+
+- The template's limits apply after every update, as they did the first time.
+  The description shouldn't grow unless the change did. When you add a bullet,
+  merge or cut another.
+- Use only the template's sections. Answers to review questions, research and
+  rationale go in a reply comment, or in the code or commit message if they
+  should last.
+- Describe the result, not its history: no "after review" or "now also".
+- Keep what others added, such as "Fixes #42" (`gh pr view --json body`), and
+  update the title if it no longer fits. Save with `gh pr edit --body-file`.
 
 ## Primary references
 
