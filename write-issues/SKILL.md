@@ -59,8 +59,8 @@ the owner's `.github` repository. Write a form's body as `### <label>` sections
 in form order, following each field's description.
 
 Pick the template that fits. **Fill it in, follow the rules in its comments, and
-keep its headings. Then delete the comments and any optional section left
-empty.**
+keep its headings. Keep its comments unless it says to delete them. Delete any
+optional section left empty, with its comment.**
 
 With no template, use a short body in the same spirit:
 
