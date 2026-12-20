@@ -12,6 +12,15 @@ KISS: keep it simple, stupid. Less is more. Let the code say the complexities. A
 pull request's title and description are the overview and an entry point, not a
 place to dump everything.
 
+## Keep private content out
+
+**Never put private content in a pull request's title, description or
+comments.** That covers names of private repositories and organizations, links,
+file paths, code, logs and data. Pull requests are often public, and their edit
+history keeps earlier text after an edit. When a check involved something
+private, describe it in generic terms, such as "a repository with no templates
+of its own".
+
 ## Find the template
 
 Opening a pull request with `gh pr create --body` or `--body-file` skips the
