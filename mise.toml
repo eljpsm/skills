@@ -18,5 +18,3 @@ locked = true
 
 [settings]
 lockfile = true
-# Keep global mise tools out of this project's locked install.
-enable_tools = ["actionlint", "github:eljpsm/passdown", "prek", "pipx:skills-ref", "shellcheck", "uv"]

@@ -13,7 +13,7 @@ run from anywhere. Each script's header comment is its `-h` output, so keep it
 accurate.
 
 Tools are pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock`.
-Install them once with `mise install --locked`.
+Install them once with `mise install`.
 
 - To verify a change, use `script/test`. CI and the pre-push hook run it.
 - `mise exec -- passdown fix .` formats Markdown.
