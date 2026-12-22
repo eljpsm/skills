@@ -7,7 +7,7 @@ soft = "2026.9.4"
 
 [tools]
 actionlint = "1.7.12"
-"github:eljpsm/passdown" = "v0.2.0"
+"github:eljpsm/passdown" = "0.3.0"
 prek = "0.6.1"
 "pipx:skills-ref" = "0.1.1"
 shellcheck = "0.12.0"
