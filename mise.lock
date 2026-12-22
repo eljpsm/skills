@@ -50,9 +50,9 @@ url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/3849249
 provenance = "github-attestations"
 
 [[tools."github:eljpsm/passdown"]]
-version = "0.2.0"
+version = "0.3.0"
 backend = "github:eljpsm/passdown"
-specifiers = ["v0.2.0"]
+specifiers = ["0.3.0"]
 unsupported_platforms = [
     "macos-arm64",
     "macos-x64",
@@ -60,24 +60,28 @@ unsupported_platforms = [
 ]
 
 [tools."github:eljpsm/passdown"."platforms.linux-arm64"]
-checksum = "sha256:23498675cd7ace40c2f4986db2f48b733829f776661979e9a955bd7dbe310184"
-url = "https://github.com/eljpsm/passdown/releases/download/v0.2.0/passdown_0.2.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/642726947"
+checksum = "sha256:d4bc27071df183678636f3af42a6ae7d5f3ec6784b343f2f93fbb4240de928f5"
+checksum_source = "mise-versions"
+url = "https://github.com/eljpsm/passdown/releases/download/v0.3.0/passdown_0.3.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/922610374"
 
 [tools."github:eljpsm/passdown"."platforms.linux-arm64-musl"]
-checksum = "sha256:23498675cd7ace40c2f4986db2f48b733829f776661979e9a955bd7dbe310184"
-url = "https://github.com/eljpsm/passdown/releases/download/v0.2.0/passdown_0.2.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/642726947"
+checksum = "sha256:d4bc27071df183678636f3af42a6ae7d5f3ec6784b343f2f93fbb4240de928f5"
+checksum_source = "mise-versions"
+url = "https://github.com/eljpsm/passdown/releases/download/v0.3.0/passdown_0.3.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/922610374"
 
 [tools."github:eljpsm/passdown"."platforms.linux-x64"]
-checksum = "sha256:943c644f0ce2ddfec742c91ee9a84f0d5dd50ef229f1acde269a034e2a584647"
-url = "https://github.com/eljpsm/passdown/releases/download/v0.2.0/passdown_0.2.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/642726948"
+checksum = "sha256:90ce34a236db25867a3c716a359bd229109121c56de972d2b2a8dfcf3c5ae731"
+checksum_source = "mise-versions"
+url = "https://github.com/eljpsm/passdown/releases/download/v0.3.0/passdown_0.3.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/922610369"
 
 [tools."github:eljpsm/passdown"."platforms.linux-x64-musl"]
-checksum = "sha256:943c644f0ce2ddfec742c91ee9a84f0d5dd50ef229f1acde269a034e2a584647"
-url = "https://github.com/eljpsm/passdown/releases/download/v0.2.0/passdown_0.2.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/642726948"
+checksum = "sha256:90ce34a236db25867a3c716a359bd229109121c56de972d2b2a8dfcf3c5ae731"
+checksum_source = "mise-versions"
+url = "https://github.com/eljpsm/passdown/releases/download/v0.3.0/passdown_0.3.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/eljpsm/passdown/releases/assets/922610369"
 
 [[tools."pipx:skills-ref"]]
 version = "0.1.1"
